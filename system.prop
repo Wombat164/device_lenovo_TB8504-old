@@ -1,2 +1,5 @@
 # BPF
 ro.kernel.ebpf.supported=false
+
+# OpenGLRenderer logging
+persist.log.tag.OpenGLRenderer=S
