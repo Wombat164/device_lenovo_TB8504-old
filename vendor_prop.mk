@@ -92,7 +92,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
     sdm.debug.disable_rotator_split=1 \
     vendor.display.disable_skip_validate=1 \
     sdm.perf_hint_window=50 \
-    ro.hardware.egl=adreno
+    ro.hardware.egl=adreno \
+    ro.config.avoid_gfx_accel=true
 
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.surface_flinger.force_hwc_copy_for_virtual_displays=true \
