@@ -1,1 +1,3 @@
-allow adbroot device:file { open write };
+userdebug_or_eng(`
+  allow adbroot device:file { open write };
+')
