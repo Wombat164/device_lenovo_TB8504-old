@@ -1,1 +1,1 @@
-allow netd device:file { open write };
+dontaudit netd device:file { open write };

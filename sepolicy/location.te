@@ -1,2 +1,2 @@
-allow location wifi_prop:file { open read getattr };
+get_prop(location, vendor_wlan_prop)
 allow location sysfs_socinfo_sensitive:file read;

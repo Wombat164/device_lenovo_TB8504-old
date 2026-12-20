@@ -1,1 +1,2 @@
-type graphics_vulkan_prop, property_type;
+vendor_restricted_prop(graphics_vulkan_prop)
+vendor_internal_prop(vendor_wlan_prop)

@@ -9,4 +9,3 @@ allow mm-qcamerad property_socket:sock_file write;
 allow mm-qcamerad sysfs_kgsl:dir search;
 allow mm-qcamerad sysfs_jpeg:file r_file_perms;
 
-get_prop(mm-qcamerad, default_prop);

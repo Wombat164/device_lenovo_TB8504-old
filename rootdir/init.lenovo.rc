@@ -37,26 +37,11 @@ on post-fs
     mkdir /mnt/vendor/persist/time 0770 system system
 
 on post-fs-data
-    mkdir /data/misc/hbtp 0750 system system
-
-    # Create folder for fingerprint ta
-    mkdir /data/fingerprint 0770 root system
-
 #Create legacy folder for mm-qcamera-daemon
     mkdir /data/vendor/qcam 0770 camera camera
 
     #Create directory for tftp
     mkdir /data/vendor/tombstones 0771 system system
-
-    mkdir /data/misc/bluetooth 0770 bluetooth bluetooth
-
-    mkdir /data/misc/wifi 0770 wifi wifi
-    mkdir /data/misc/wifi/wpa_supplicant 0770 wifi wifi
-
-    mkdir /data/misc/dhcp 0777 dhcp dhcp
-    chown dhcp dhcp /data/misc/dhcp
-
-    mkdir /data/system 0775 system system
 
     mkdir /data/vendor/audio/ 0770 media audio
 
