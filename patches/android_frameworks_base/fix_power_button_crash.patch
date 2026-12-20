@@ -1,5 +1,5 @@
 diff --git a/services/core/java/com/android/server/power/PowerManagerService.java b/services/core/java/com/android/server/power/PowerManagerService.java
-index 2f8d9b795630..64a8d2632297 100644
+index 2f8d9b7..38825e5 100644
 --- a/services/core/java/com/android/server/power/PowerManagerService.java
 +++ b/services/core/java/com/android/server/power/PowerManagerService.java
 @@ -6118,14 +6118,14 @@ public final class PowerManagerService extends SystemService
@@ -16,7 +16,7 @@ index 2f8d9b795630..64a8d2632297 100644
 -                        + ")");
 -                return;
 +                        + ")");*/
-+                //return;
++                eventTime = now; // clamp instead of ignoring the event
              }
  
              final int uid = Binder.getCallingUid();
@@ -25,16 +25,25 @@ index 2f8d9b795630..64a8d2632297 100644
              if (eventTime > now) {
                  Slog.e(TAG, "Event time " + eventTime + " cannot be newer than " + now);
 -                throw new IllegalArgumentException("event time must not be in the future");
-+                //throw new IllegalArgumentException("event time must not be in the future");
++                // clamped where it is used below (the lambda needs an effectively final eventTime)
              }
  
              mContext.enforceCallingOrSelfPermission(
+@@ -6174,7 +6174,7 @@ public final class PowerManagerService extends SystemService
+                             return;
+                         }
+                         wakePowerGroupLocked(mPowerGroups.get(Display.DEFAULT_DISPLAY_GROUP),
+-                                eventTime, reason, details, uid, opPackageName, uid);
++                                Math.min(eventTime, now), reason, details, uid, opPackageName, uid);
+                     }
+                 } finally {
+                     Binder.restoreCallingIdentity(ident);
 @@ -6218,7 +6218,7 @@ public final class PowerManagerService extends SystemService
              final long now = mClock.uptimeMillis();
              if (eventTime > now) {
                  Slog.e(TAG, "Event time " + eventTime + " cannot be newer than " + now);
 -                throw new IllegalArgumentException("event time must not be in the future");
-+                //throw new IllegalArgumentException("event time must not be in the future");
++                eventTime = now; // clamp instead of throwing
              }
  
              mContext.enforceCallingOrSelfPermission(
@@ -43,7 +52,7 @@ index 2f8d9b795630..64a8d2632297 100644
              if (eventTime > mClock.uptimeMillis()) {
                  Slog.e(TAG, "Event time " + eventTime + " cannot be newer than " + now);
 -                throw new IllegalArgumentException("event time must not be in the future");
-+                //throw new IllegalArgumentException("event time must not be in the future");
++                eventTime = now; // clamp instead of throwing
              }
  
              mContext.enforceCallingOrSelfPermission(
@@ -52,7 +61,7 @@ index 2f8d9b795630..64a8d2632297 100644
          if (eventTime > now) {
              Slog.e(TAG, "Event time " + eventTime + " cannot be newer than " + now);
 -            throw new IllegalArgumentException("event time must not be in the future");
-+            //throw new IllegalArgumentException("event time must not be in the future");
++            eventTime = now; // clamp instead of throwing
          }
  
          mContext.enforceCallingOrSelfPermission(android.Manifest.permission.DEVICE_POWER,
