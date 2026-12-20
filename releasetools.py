@@ -23,17 +23,13 @@
 # *not* include it on all devices, so it is safe even with hardware-specific
 # components.
 
-def IncrementalOTA_InstallEnd(info):
-  info.script.Mount("/system")
-  RunCustomScript(info, "deunify.sh", "")
-  info.script.Unmount("/system")
-  return
-
 def FullOTA_InstallEnd(info):
-  info.script.Mount("/system")
-  RunCustomScript(info, "deunify.sh", "")
-  info.script.Unmount("/system")
+  CheckFirmware(info)
 
-def RunCustomScript(info, name, arg):
-  info.script.AppendExtra(('run_program("/tmp/install/bin/%s", "%s");' % (name, arg)))
-  return
+def IncrementalOTA_InstallEnd(info):
+  CheckFirmware(info)
+
+def CheckFirmware(info):
+  # Report the stock firmware and warn when it is not a tested version.
+  # Warning only: the list of good versions is still short.
+  info.script.AppendExtra('run_program("/tmp/install/bin/fwcheck.sh");')

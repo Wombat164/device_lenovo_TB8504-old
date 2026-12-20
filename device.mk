@@ -104,9 +104,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.heapminfree=2m \
     dalvik.vm.heapmaxfree=8m
 
-# Deunify script
+# Firmware check, run by releasetools.py at the end of an install
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/bin/deunify.sh:install/bin/deunify.sh
+    $(LOCAL_PATH)/prebuilt/bin/fwcheck.sh:install/bin/fwcheck.sh
 
 # Display
 PRODUCT_PACKAGES += \
